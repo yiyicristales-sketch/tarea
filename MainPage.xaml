@@ -1,0 +1,50 @@
+﻿
+
+namespace tareamaui
+{
+    public partial class MainPage : ContentPage
+    {
+        public MainPage()
+        {
+            InitializeComponent();
+        }
+
+        private async void Guardar_Clicked(object sender, EventArgs e)
+        {
+            int edadPersona;
+
+            if (!int.TryParse(edad.Text, out edadPersona))
+            {
+                //await DisplayAlertAsync("Error", "Ingrese una edad válida", "OK");
+                return;
+            }
+
+            if (edadPersona < 0 || edadPersona > 100)
+            {
+              //  await DisplayAlertAsync("Error", "La edad debe estar entre 0 y 100", "OK");
+                return;
+            }
+
+            if (!long.TryParse(telefono.Text, out _))
+            {
+            //    await DisplayAlertAsync("Error", "El teléfono solo debe contener números", "OK");
+                return;
+            }
+
+        
+        }
+
+        private void Limpiar_Clicked(object sender, EventArgs e)
+        {
+            nombre.Text = "";
+            apellido.Text = "";
+            edad.Text = "";
+            telefono.Text = "";
+            direccion.Text = "";
+
+            masculino.IsChecked = false;
+            femenino.IsChecked = false;
+        }
+    }
+
+}
